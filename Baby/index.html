@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jannat ❤️</title>
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body{ height:100vh; display:flex; justify-content:center; align-items:center; background:linear-gradient(135deg,#ff758c,#ff7eb3); }
+.container{ width:90%; max-width:600px; background:white; padding:30px; border-radius:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+.page{ display:none; }
+.active{ display:block; }
+h1{ color:#ff4d88; margin-bottom:20px; }
+p{ font-size:18px; color:#444; margin-bottom:20px; }
+button{ padding:12px 18px; border:none; border-radius:25px; cursor:pointer; font-size:16px; margin:8px; transition:0.3s; background:#ff4d88; color:white; }
+button:hover{ transform:scale(1.05); }
+#noBtn{ background:#ccc; color:#555; }
+.heart{ font-size:60px; animation:beat 1s infinite; }
+.final{ font-size:20px; color:#ff4d88; font-weight:bold; }
+@keyframes beat{ 50%{ transform:scale(1.2); } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page active" id="page1">
+    <h1>Hey Pretty Jannat ❤️</h1>
+    <p>Ready?</p>
+    <button onclick="nextPage(2)">Yes Baby ❤️</button>
+  </div>
+  <div class="page" id="page2">
+    <h1>How Are You Doing? 😊</h1>
+    <button onclick="nextPage(3)">I'm Doing Great ❤️</button>
+  </div>
+  <div class="page" id="page3">
+    <h1>A Few Questions ❤️</h1>
+    <p>Will you be free tomorrow evening?</p>
+    <button onclick="nextPage(4)">Yes ❤️</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+  <div class="page" id="page4">
+    <h1>What Time? ⏰</h1>
+    <button onclick="nextPage(5, '7:30 PM')">7:30 PM</button>
+    <button onclick="nextPage(5, '8:00 PM')">8:00 PM</button>
+    <button onclick="nextPage(5, '8:30 PM')">8:30 PM</button>
+  </div>
+  <div class="page" id="page5">
+    <h1>One More Thing ❤️</h1>
+    <p>Text or call me when you're ready.</p>
+    <button onclick="nextPage(6)">Alright Baby ❤️</button>
+  </div>
+  <div class="page" id="page6">
+    <div class="heart">❤️</div>
+    <h1>Have A Nice Day</h1>
+    <p class="final">Thank you for accepting my invitation, Jannat ❤️.<br><br>I'll be waiting for you tomorrow. Have a beautiful day 😊</p>
+  </div>
+</div>
+<script>
+let chosenTime = "";
+
+function nextPage(n, time){
+  if(time) chosenTime = time;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + n).classList.add("active");
+  if(n === 6){
+    const msg = encodeURIComponent("Hey baby ❤️ I just went through your page! I'll be free tomorrow and I chose " + chosenTime + " 😊");
+    setTimeout(() => {
+      window.open("https://wa.me/233549669790?text=" + msg, "_blank");
+    }, 1500);
+  }
+}
+
+document.getElementById("noBtn").addEventListener("mouseover", function(){
+  this.style.transform = "translate(" + (Math.random()*200-100) + "px," + (Math.random()*120-60) + "px)";
+});
+</script>
+</body>
+</html>
