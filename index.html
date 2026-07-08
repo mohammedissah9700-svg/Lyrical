@@ -3,75 +3,371 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Jannat ❤️</title>
+<title>For My Sunshine ☀️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-*{ margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body{ height:100vh; display:flex; justify-content:center; align-items:center; background:linear-gradient(135deg,#ff758c,#ff7eb3); }
-.container{ width:90%; max-width:600px; background:white; padding:30px; border-radius:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
-.page{ display:none; }
-.active{ display:block; }
-h1{ color:#ff4d88; margin-bottom:20px; }
-p{ font-size:18px; color:#444; margin-bottom:20px; }
-button{ padding:12px 18px; border:none; border-radius:25px; cursor:pointer; font-size:16px; margin:8px; transition:0.3s; background:#ff4d88; color:white; }
-button:hover{ transform:scale(1.05); }
-#noBtn{ background:#ccc; color:#555; }
-.heart{ font-size:60px; animation:beat 1s infinite; }
-.final{ font-size:20px; color:#ff4d88; font-weight:bold; }
-@keyframes beat{ 50%{ transform:scale(1.2); } }
+  ,::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#f8a4c8 0%,#f06292 40%,#c2185b 100%);font-family:'Lato',sans-serif;position:relative;padding:20px 0;}
+  .bg-hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+  .bg-heart{position:absolute;opacity:0.12;animation:floatUp linear infinite;}
+  @keyframes floatUp{0%{transform:translateY(110vh) rotate(0deg);opacity:0.12;}100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}}
+
+  .card{position:relative;z-index:1;background:rgba(255,255,255,0.98);border-radius:28px;padding:44px 40px;width:92%;max-width:580px;box-shadow:0 30px 80px rgba(176,0,80,0.3);text-align:center;}
+
+  .page{display:none;animation:fadeIn 0.45s ease;}
+  .page.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+  .icon{font-size:2.8rem;margin-bottom:14px;display:block;animation:beat 1.4s ease-in-out infinite;}
+  @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.18);}}
+
+  h1{font-family:'Playfair Display',serif;font-size:1.8rem;color:#c2185b;margin-bottom:8px;line-height:1.35;}
+  .subtitle{font-size:0.95rem;color:#aaa;margin-bottom:24px;font-weight:300;}
+  .divider{width:55px;height:3px;background:linear-gradient(90deg,#f06292,#c2185b);border-radius:2px;margin:0 auto 20px;}
+
+  /* Progress */
+  .dots{display:flex;justify-content:center;gap:7px;margin-bottom:26px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:#f8bbd0;transition:background 0.3s,transform 0.3s;}
+  .dot.active{background:#c2185b;transform:scale(1.35);}
+  .dot.done{background:#f48fb1;}
+
+  /* Buttons */
+  .btn-group{display:flex;flex-direction:column;gap:11px;align-items:center;}
+  .btn{padding:13px 28px;border:none;border-radius:50px;cursor:pointer;font-size:0.95rem;font-family:'Lato',sans-serif;transition:transform 0.2s,box-shadow 0.2s;width:100%;max-width:360px;}
+  .btn-primary{background:linear-gradient(135deg,#f06292,#c2185b);color:white;box-shadow:0 6px 20px rgba(194,24,91,0.35);}
+  .btn-primary:hover{transform:scale(1.04);box-shadow:0 10px 28px rgba(194,24,91,0.45);}
+  .btn-soft{background:#fff0f5;color:#c2185b;border:2px solid #f8bbd0;}
+  .btn-soft:hover{background:#fce4ec;transform:scale(1.03);}
+  .btn-no{background:#f0f0f0;color:#bbb;border:none;border-radius:50px;cursor:pointer;font-size:0.95rem;font-family:'Lato',sans-serif;padding:13px 28px;width:100%;max-width:360px;transition:transform 0.15s ease;}
+
+  /* Chip selectors */
+  .chip-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px;}
+  .chip{padding:10px 18px;border-radius:50px;border:2px solid #f8bbd0;background:#fff0f5;color:#c2185b;font-size:0.9rem;cursor:pointer;font-family:'Lato',sans-serif;transition:all 0.2s;user-select:none;}
+  .chip:hover{background:#fce4ec;}
+  .chip.selected{background:linear-gradient(135deg,#f06292,#c2185b);color:white;border-color:transparent;box-shadow:0 4px 14px rgba(194,24,91,0.3);}
+
+  /* Rating stars */
+  .stars{display:flex;justify-content:center;gap:10px;margin-bottom:22px;}
+  .star{font-size:2rem;cursor:pointer;transition:transform 0.15s;filter:grayscale(1);opacity:0.4;}
+  .star.lit{filter:grayscale(0);opacity:1;transform:scale(1.15);}
+
+  /* Textarea */
+  .love-input{width:100%;border:2px solid #f8bbd0;border-radius:16px;padding:14px 16px;font-size:0.95rem;font-family:'Lato',sans-serif;color:#555;outline:none;resize:none;margin-bottom:20px;transition:border 0.2s;}
+  .love-input:focus{border-color:#f06292;}
+
+  /* Summary */
+  .summary-box{background:#fff0f5;border-radius:16px;padding:20px 24px;margin:16px 0;text-align:left;}
+  .summary-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #fce4ec;}
+  .summary-row:last-child{border-bottom:none;}
+  .summary-label{font-size:0.8rem;color:#f06292;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;min-width:110px;padding-top:2px;}
+  .summary-value{font-size:0.95rem;color:#444;flex:1;}
+
+  .final-note{font-size:1rem;color:#555;line-height:1.9;margin-top:14px;}
+  .final-note span{color:#c2185b;font-weight:700;}
+  .hearts-row{font-size:1.6rem;margin:18px 0;letter-spacing:5px;}
+
+  @media(max-width:480px){.card{padding:32px 20px;}h1{font-size:1.45rem;}.summary-label{min-width:90px;}}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="page active" id="page1">
-    <h1>Hey Pretty Jannat ❤️</h1>
-    <p>Ready?</p>
-    <button onclick="nextPage(2)">Yes Baby ❤️</button>
-  </div>
-  <div class="page" id="page2">
-    <h1>How Are You Doing? 😊</h1>
-    <button onclick="nextPage(3)">I'm Doing Great ❤️</button>
-  </div>
-  <div class="page" id="page3">
-    <h1>A Few Questions ❤️</h1>
-    <p>Will you be free tomorrow evening?</p>
-    <button onclick="nextPage(4)">Yes ❤️</button>
-    <button id="noBtn">No 😅</button>
-  </div>
-  <div class="page" id="page4">
-    <h1>What Time? ⏰</h1>
-    <button onclick="nextPage(5, '7:30 PM')">7:30 PM</button>
-    <button onclick="nextPage(5, '8:00 PM')">8:00 PM</button>
-    <button onclick="nextPage(5, '8:30 PM')">8:30 PM</button>
-  </div>
-  <div class="page" id="page5">
-    <h1>One More Thing ❤️</h1>
-    <p>Text or call me when you're ready.</p>
-    <button onclick="nextPage(6)">Alright Baby ❤️</button>
-  </div>
-  <div class="page" id="page6">
-    <div class="heart">❤️</div>
-    <h1>Have A Nice Day</h1>
-    <p class="final">Thank you for accepting my invitation, Jannat ❤️.<br><br>I'll be waiting for you tomorrow. Have a beautiful day 😊</p>
-  </div>
-</div>
-<script>
-let chosenTime = "";
+<div class="bg-hearts" id="bgHearts"></div>
 
-function nextPage(n, time){
-  if(time) chosenTime = time;
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.getElementById("page" + n).classList.add("active");
-  if(n === 6){
-    const msg = encodeURIComponent("Hey baby ❤️ I just went through your page! I'll be free tomorrow and I chose " + chosenTime + " 😊");
+<div class="card">
+  <div class="dots" id="dotsContainer"></div>
+
+  <!-- PAGE 1: Opening -->
+  <div class="page active" id="page1">
+    <span class="icon">☀️</span>
+    <h1>Hey, Sunshine!</h1>
+    <div class="divider"></div>
+    <p class="subtitle">I have something special to ask you today…</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="nextPage(2)">Yes, my world! ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: How are you feeling -->
+  <div class="page" id="page2">
+    <span class="icon">💌</span>
+    <h1>How are you feeling today?</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Pick everything that describes you right now</p>
+    <div class="chip-group" id="moodChips">
+      <span class="chip" onclick="toggleChip(this,'mood')">😊 Happy</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">😴 Tired</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">🥰 In love</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">😌 Relaxed</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">🤩 Excited</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">💪 Great</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">🤔 Thinking</span>
+      <span class="chip" onclick="toggleChip(this,'mood')">😍 Blessed</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveMood();nextPage(3)">Continue ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: Intro to questions -->
+  <div class="page" id="page3">
+    <span class="icon">🌹</span>
+    <h1>I'll need you to answer these few questions for me</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Just for you to answer honestly 💕</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="nextPage(4)">Alright, honey 🍯</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4: Are you happy with us -->
+  <div class="page" id="page4">
+    <span class="icon">💑</span>
+    <h1>How happy are you in our relationship?</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Be honest with me, love 💕</p>
+    <div class="stars" id="happinessStars">
+      <span class="star" onclick="rateStar('happiness',1)">⭐</span>
+      <span class="star" onclick="rateStar('happiness',2)">⭐</span>
+      <span class="star" onclick="rateStar('happiness',3)">⭐</span>
+      <span class="star" onclick="rateStar('happiness',4)">⭐</span>
+      <span class="star" onclick="rateStar('happiness',5)">⭐</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="happinessNext" onclick="nextPage(5)" style="display:none">Next ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5: What do you love about us -->
+  <div class="page" id="page5">
+    <span class="icon">💖</span>
+    <h1>What do you love most about us?</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Pick all that apply 🥰</p>
+    <div class="chip-group" id="loveChips">
+      <span class="chip" onclick="toggleChip(this,'love')">🤝 Our bond</span>
+      <span class="chip" onclick="toggleChip(this,'love')">😂 Our laughs</span>
+      <span class="chip" onclick="toggleChip(this,'love')">🤫 Our secrets</span>
+      <span class="chip" onclick="toggleChip(this,'love')">🌙 Late night talks</span>
+      <span class="chip" onclick="toggleChip(this,'love')">🫂 Our hugs</span>
+      <span class="chip" onclick="toggleChip(this,'love')">🌹 The romance</span>
+      <span class="chip" onclick="toggleChip(this,'love')">🧠 Deep conversations</span>
+      <span class="chip" onclick="toggleChip(this,'love')">✨ Everything</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveLove();nextPage(6)">Next ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 6: Where would you like to go -->
+  <div class="page" id="page6">
+    <span class="icon">🌟</span>
+    <h1>I want us to go out tomorrow</h1>
+    <div class="divider"></div>
+    <p class="subtitle">At our usual place… just the two of us 💑</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="nextPage(7)">Yes, I'd love that! ❤️</button>
+      <button class="btn-no" id="noBtn">No 😅</button>
+    </div>
+  </div>
+
+  <!-- PAGE 7: What should we do -->
+  <div class="page" id="page7">
+    <span class="icon">🎉</span>
+    <h1>What would you like us to do?</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Pick your favourites 😍</p>
+    <div class="chip-group" id="activityChips">
+      <span class="chip" onclick="toggleChip(this,'activity')">🍽️ Dinner date</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">🎬 Watch a movie</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">🚶 Take a walk</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">🍦 Get ice cream</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">🎮 Play games</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">🌅 Watch the sunset</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">☕ Coffee & chill</span>
+      <span class="chip" onclick="toggleChip(this,'activity')">🛍️ Go shopping</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveActivity();nextPage(8)">Next ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 8: What to wear -->
+  <div class="page" id="page8">
+    <span class="icon">👗</span>
+    <h1>What are you thinking of wearing?</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Just curious 😏</p>
+    <div class="chip-group" id="outfitChips">
+      <span class="chip" onclick="toggleChip(this,'outfit')">👗 A cute dress</span>
+      <span class="chip" onclick="toggleChip(this,'outfit')">👖 Jeans & top</span>
+      <span class="chip" onclick="toggleChip(this,'outfit')">👟 Casual & comfy</span>
+      <span class="chip" onclick="toggleChip(this,'outfit')">💃 Something fancy</span>
+      <span class="chip" onclick="toggleChip(this,'outfit')">🧥 Stylish outfit</span>
+      <span class="chip" onclick="toggleChip(this,'outfit')">🤷 Surprise you</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveOutfit();nextPage(9)">Next ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 9: Time -->
+  <div class="page" id="page9">
+    <span class="icon">⏰</span>
+    <h1>What time would you be less busy?</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Pick the time that works best for you</p>
+    <div class="chip-group">
+      <span class="chip" onclick="selectTime(this,'10:00 AM')">🌤️ 10:00 AM</span>
+      <span class="chip" onclick="selectTime(this,'11:30 AM')">☀️ 11:30 AM</span>
+      <span class="chip" onclick="selectTime(this,'1:30 PM')">🌞 1:30 PM</span>
+    </div>
+    <div class="btn-group" style="margin-top:8px">
+      <button class="btn btn-primary" id="confirmTimeBtn" onclick="nextPage(10)" style="display:none">Confirm ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 10: A message for me -->
+  <div class="page" id="page10">
+    <span class="icon">💬</span>
+    <h1>Leave me a little message</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Anything you want to say to me 🥺</p>
+    <textarea class="love-input" id="loveMessage" rows="4" placeholder="Type something sweet… 💕"></textarea>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="nextPage(11)">Done ❤️</button>
+    </div>
+  </div>
+
+  <!-- PAGE 11: Final summary -->
+  <div class="page" id="page11">
+    <span class="icon" style="animation:beat 1s infinite">❤️</span>
+    <h1>You just made my day!</h1>
+    <div class="divider"></div>
+    <div class="hearts-row">💕 🌹 💕</div>
+    <div class="summary-box" id="summaryBox"></div>
+    <p class="final-note">
+      Text me when you're less busy so we could go, Sunshine ☀️<br><br>
+      Have a beautiful day, my love 💖
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const TOTAL_PAGES = 11;
+  const answers = { mood:[], happiness:0, love:[], activity:[], outfit:[], time:'', message:'' };
+
+  // Build dots
+  const dotsEl = document.getElementById('dotsContainer');
+  for(let i=1;i<=TOTAL_PAGES;i++){
+    const d=document.createElement('div');
+    d.classList.add('dot');
+    if(i===1) d.classList.add('active');
+    d.id='d'+i;
+    dotsEl.appendChild(d);
+  }
+
+  // Floating hearts
+  const bg=document.getElementById('bgHearts');
+  const emojis=['❤️','💕','🌹','💖','✨','🌸'];
+  for(let i=0;i<20;i++){
+    const h=document.createElement('span');
+    h.classList.add('bg-heart');
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(6+Math.random()*10)+'s';
+    h.style.animationDelay=(Math.random()*8)+'s';
+    h.style.fontSize=(1+Math.random()*1.5)+'rem';
+    bg.appendChild(h);
+  }
+
+  function nextPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+    for(let i=1;i<=TOTAL_PAGES;i++){
+      const d=document.getElementById('d'+i);
+      if(!d) continue;
+      d.classList.remove('active','done');
+      if(i===n) d.classList.add('active');
+      else if(i<n) d.classList.add('done');
+    }
+    if(n===11) buildSummary();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function toggleChip(el, group){ el.classList.toggle('selected'); }
+
+  function saveMood(){
+    answers.mood = [...document.querySelectorAll('#moodChips .chip.selected')].map(c=>c.textContent.trim());
+    if(!answers.mood.length) answers.mood=['Not selected'];
+  }
+  function saveLove(){
+    answers.love = [...document.querySelectorAll('#loveChips .chip.selected')].map(c=>c.textContent.trim());
+    if(!answers.love.length) answers.love=['Not selected'];
+  }
+  function saveActivity(){
+    answers.activity = [...document.querySelectorAll('#activityChips .chip.selected')].map(c=>c.textContent.trim());
+    if(!answers.activity.length) answers.activity=['Not selected'];
+  }
+  function saveOutfit(){
+    answers.outfit = [...document.querySelectorAll('#outfitChips .chip.selected')].map(c=>c.textContent.trim());
+    if(!answers.outfit.length) answers.outfit=['Not selected'];
+  }
+
+  // Star rating
+  const ratings={};
+  function rateStar(group, val){
+    ratings[group]=val;
+    answers.happiness=val;
+    const stars=document.querySelectorAll('#happinessStars .star');
+    stars.forEach((s,i)=>{ s.classList.toggle('lit', i<val); });
+    document.getElementById('happinessNext').style.display='block';
+  }
+
+  function selectTime(el, time){
+    document.querySelectorAll('#page9 .chip').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    answers.time=time;
+    document.getElementById('confirmTimeBtn').style.display='block';
+  }
+
+  function buildSummary(){
+    answers.message = document.getElementById('loveMessage').value.trim() || 'No message left';
+    const stars = '⭐'.repeat(answers.happiness) + '☆'.repeat(5-answers.happiness);
+    document.getElementById('summaryBox').innerHTML = `
+      <div class="summary-row"><span class="summary-label">Her mood</span><span class="summary-value">${answers.mood.join(', ')}</span></div>
+      <div class="summary-row"><span class="summary-label">Happiness ❤️</span><span class="summary-value">${stars} (${answers.happiness}/5)</span></div>
+      <div class="summary-row"><span class="summary-label">Loves most</span><span class="summary-value">${answers.love.join(', ')}</span></div>
+      <div class="summary-row"><span class="summary-label">Activities</span><span class="summary-value">${answers.activity.join(', ')}</span></div>
+      <div class="summary-row"><span class="summary-label">Outfit idea</span><span class="summary-value">${answers.outfit.join(', ')}</span></div>
+      <div class="summary-row"><span class="summary-label">Time</span><span class="summary-value">${answers.time || 'Not selected'}</span></div>
+      <div class="summary-row"><span class="summary-label">Her message</span><span class="summary-value"><em>"${answers.message}"</em></span></div>
+    `;
+
+    // Send WhatsApp notification with all her answers
+    const wa = Hey baby 🌹 Your sunshine just completed your page! Here's what she said:\n\n +
+      😊 Mood: ${answers.mood.join(', ')}\n +
+      ❤️ Relationship happiness: ${answers.happiness}/5 stars\n +
+      💖 Loves most about us: ${answers.love.join(', ')}\n +
+      🎉 Activities she wants: ${answers.activity.join(', ')}\n +
+      👗 Outfit idea: ${answers.outfit.join(', ')}\n +
+      ⏰ Available time: ${answers.time || 'Not selected'}\n +
+      💬 Her message: "${answers.message}";
+
     setTimeout(() => {
-      window.open("https://wa.me/233549669790?text=" + msg, "_blank");
+      window.open('https://wa.me/233549669790?text=' + encodeURIComponent(wa), '_blank');
     }, 1500);
   }
-}
 
-document.getElementById("noBtn").addEventListener("mouseover", function(){
-  this.style.transform = "translate(" + (Math.random()*200-100) + "px," + (Math.random()*120-60) + "px)";
-});
+  // No button runs away
+  const noBtn=document.getElementById('noBtn');
+  function runAway(){
+    const x=(Math.random()-0.5)*300;
+    const y=(Math.random()-0.5)*180;
+    noBtn.style.transform=translate(${x}px,${y}px);
+  }
+  noBtn.addEventListener('mouseover',runAway);
+  noBtn.addEventListener('click',runAway);
+  noBtn.addEventListener('touchstart',e=>{e.preventDefault();runAway();});
 </script>
 </body>
 </html>
